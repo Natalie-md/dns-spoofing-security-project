@@ -65,6 +65,52 @@ The Domain Name System (DNS) functions as the internet’s directory, translatin
 When a user enters a domain such as google.com into a browser, DNS resolves that name to its matching IP address, enabling the browser to connect to the appropriate server. DNS plays an important role in connecting users to online services such as websites, email, and cloud applications; manipulating DNS queries or responses can create serious threats for individuals and organizations. DNS spoofing is an attack that provides false DNS information, redirecting users trying to access legitimate websites to unauthorized or potentially malicious destinations. A related method, known as DNS cache poisoning, involves introducing false address mappings into a DNS resolver’s cache, causing future requests for a legitimate domain to resolve to an incorrect IP address.
 The DNS Spoofing Demonstration project shows how DNS spoofing can redirect users from a legitimate website to unauthorized destinations. Through a simulated online banking scenario, the demonstration shows how manipulating DNS responses can redirect a user trying to access a trusted website to a fraudulent one. Users may not even realize that they have been redirected, since they typed a domain name they know and expect to be legitimate. If the DNS provides the wrong IP address, the browser connects to a completely different server. This opens the door to website impersonation, especially when the site they’re redirected to is designed to look like the real thing. This project examines the security implications of DNS redirection and discusses preventative steps that can help detect, or reduce the risks associated with these attacks. It also evaluates existing security measures that can help detect, prevent, or reduce the risks related to these attacks. This type of attack can enable website impersonation, unauthorized access, and potential exposure of sensitive information.
 
+\section{Problem Background}
+
+While the web offers immense benefits, it also introduces significant risks. Cybersecurity experts actively work to prevent and defend against the growing frequency of cyberattacks. Whether an incident involves a minor breach like a stolen password or a major threat like DNS spoofing, all attacks can cause serious harm. Consequently, ensuring the safety and security of web users remains an increasingly vital responsibility.
+
+The Domain Name System (DNS) plays a critical role in internet communication, making the reliability and security of its responses essential for protecting users. Because DNS helps direct internet traffic to its intended destinations, attackers who manipulate its responses can expose users to significant security risks \cite{nazariyan2025dns}. A prime example is DNS spoofing, a technique in which attackers impersonate legitimate DNS nameservers by forging responses to DNS queries \cite{albluwi2025dns,tunggal2025dns}.
+
+Unknowingly being redirected to a fraudulent website can have severe consequences, as it may lead users to disclose sensitive information, including usernames, passwords, banking information, or Social Security numbers (SSNs). What makes DNS spoofing a growing concern is its ability to undermine the reliability of DNS responses and raise questions about the effectiveness of security measures used to protect the internet \cite{albluwi2025dns}.
+
 \end{document}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
