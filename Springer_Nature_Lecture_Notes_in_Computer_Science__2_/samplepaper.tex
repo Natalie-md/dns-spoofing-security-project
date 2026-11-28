@@ -1,179 +1,70 @@
-% This is samplepaper.tex, a sample chapter demonstrating the
-% LLNCS macro package for Springer Computer Science proceedings;
-% Version 2.25 of 2026/09/03
-%
-\documentclass[runningheads]{llncs}
-%
-\usepackage[T1]{fontenc}
-% T1 fonts will be used to generate the final print and online PDFs,
-% so please use T1 fonts in your manuscript whenever possible.
-% Other font encondings may result in incorrect characters.
-%
+\documentclass{article}
 
-\usepackage{newtxtext}       % 
-\usepackage[varvw]{newtxmath}       % selects Times Roman as basic font
+\usepackage[margin=1in]{geometry}
 
+\title{\textbf{DNS Spoofing Attacks: Detection, Prevention, and Mitigation in a Virtualized Network}}
 
-\usepackage{graphicx}
-% Used for displaying a sample figure. If possible, figure files should
-% be included in EPS format.
-%
-% If you use the hyperref package, please uncomment the following two lines
-% to display URLs in blue roman font according to Springer's eBook style:
-%\usepackage{color}
-%\renewcommand\UrlFont{\color{blue}\rmfamily}
-%\urlstyle{rm}
-%
 \begin{document}
-%
-\title{Contribution Title}
-%
-%\titlerunning{Abbreviated paper title}
-% If the paper title is too long for the running head, you can set
-% an abbreviated paper title here
-%
-\author{First Author\inst{1}\orcidID{0000-1111-2222-3333} \and
-Second Author\inst{2,3}\orcidID{1111-2222-3333-4444} \and
-Third Author\inst{3}\orcidID{2222--3333-4444-5555}}
-%
-\authorrunning{F. Author et al.}
-% First names are abbreviated in the running head.
-% If there are more than two authors, 'et al.' is used.
-%
-\institute{Princeton University, Princeton NJ 08544, USA \and
-Springer Heidelberg, Europaplatz 3, 69115 Heidelberg, Germany
-\email{lncs@springer.com}\\
-\url{http://www.springer.com/gp/computer-science/lncs} \and
-ABC Institute, Ruprecht-Karls-University Heidelberg, Heidelberg, Germany\\
-\email{\{abc,lncs\}@uni-heidelberg.de}}
-%
-\maketitle              % typeset the header of the contribution
-%
-\begin{abstract}
-The abstract should briefly summarize the contents of the paper in
-150--250 words.
 
-\keywords{First keyword  \and Second keyword \and Another keyword.}
-\end{abstract}
-%
-%
-%
-\section{First Section}
-\subsection{A Subsection Sample}
-Please note that the first paragraph of a section or subsection is
-not indented. The first paragraph that follows a table, figure,
-equation etc. does not need an indent, either.
+% Paper title
+\begin{center}
+{\LARGE\bfseries DNS Spoofing Attacks: Detection, Prevention, and Mitigation in a Virtualized Network\par}
+\end{center}
 
-Subsequent paragraphs, however, are indented.
+\vspace{1.5em}
 
-\subsubsection{Sample Heading (Third Level)} Only two levels of
-headings should be numbered. Lower level headings remain unnumbered;
-they are formatted as run-in headings.
+% Authors: two across, two underneath
+\begin{center}
+\begin{tabular}{c@{\hspace{1.5cm}}c}
 
-\paragraph{Sample Heading (Fourth Level)}
-The contribution should contain no more than four levels of
-headings. Table~\ref{tab1} gives a summary of all heading levels.
+\shortstack[c]{
+\textbf{Cindy H Lara}\\
+Cybersecurity AAS\\
+LaGuardia Community College\\
+Queens, NY, USA\\
+\texttt{cindy.lara-hernandez92@login.cuny.edu}
+}
+&
+\shortstack[c]{
+\textbf{Dwayne Blyther}\\
+Cybersecurity AAS\\
+LaGuardia Community College\\
+Queens, NY, USA\\
+\texttt{dwayne.blyther34@login.cuny.edu}
+}
+\\[2em]
 
-\begin{table}
-\caption{Table captions should be placed above the
-tables.}\label{tab1}
-\begin{tabular}{|l|l|l|}
-\hline
-Heading level &  Example & Font size and style\\
-\hline
-Title (centered) &  {\Large\bfseries Lecture Notes} & 14 point, bold\\
-1st-level heading &  {\large\bfseries 1 Introduction} & 12 point, bold\\
-2nd-level heading & {\bfseries 2.1 Printing Area} & 10 point, bold\\
-3rd-level heading & {\bfseries Run-in Heading in Bold.} Text follows & 10 point, bold\\
-4th-level heading & {\itshape Lowest Level Heading.} Text follows & 10 point, italic\\
-\hline
+\shortstack[c]{
+\textbf{Sidra Samiullah}\\
+Cybersecurity AAS\\
+LaGuardia Community College\\
+Queens, NY, USA\\
+\texttt{sidra.samiullah78@login.cuny.edu}
+}
+&
+\shortstack[c]{
+\textbf{Natalie Diaz}\\
+Cybersecurity AAS\\
+LaGuardia Community College\\
+Queens, NY, USA\\
+\texttt{Natalie.diaz95@login.cuny.edu}
+}
+
 \end{tabular}
-\end{table}
+\end{center}
+\vspace{1em}
+\vspace{2em}
+
+\section{Abstract}
+
+The Domain Name System (DNS) functions as the internet’s directory, translating human-readable domain names into IP addresses that computers use to locate one another. To ensure reliable and secure communication across the internet, DNS must be properly protected. If DNS is vulnerable to attacks, attackers can compromise secure communication across the internet by exploiting how users connect to online services and websites. This may lead to security threats such as DNS spoofing, which can redirect users to fake websites and risk their personal information. This project presents a controlled DNS spoofing demonstration using a simulated online banking scenario to illustrate how manipulated DNS responses can redirect a user from a legitimate website to a simulated fraudulent destination. It examines DNS resolution under normal and spoofed conditions in a lab environment using Kali Linux and VMS. It looks at the security implications of DNS spoofing, as well as various mitigation techniques that are available to help in the detection, prevention or decreasing of the risks of DNS spoofing. This project demonstrates the importance of DNS integrity and the need for strong safety mechanisms to protect users from being redirected to a fraudulent site.
+
+\section{Introduction}
 
 
-\noindent Displayed equations are centered and set on a separate
-line.
-\begin{equation}
-x + y = z
-\end{equation}
-Please try to avoid rasterized images for line-art diagrams and
-schemas. Whenever possible, use vector graphics instead (see
-Fig.~\ref{fig1}).
+When a user enters a domain such as google.com into a browser, DNS resolves that name to its matching IP address, enabling the browser to connect to the appropriate server. DNS plays an important role in connecting users to online services such as websites, email, and cloud applications; manipulating DNS queries or responses can create serious threats for individuals and organizations. DNS spoofing is an attack that provides false DNS information, redirecting users trying to access legitimate websites to unauthorized or potentially malicious destinations. A related method, known as DNS cache poisoning, involves introducing false address mappings into a DNS resolver’s cache, causing future requests for a legitimate domain to resolve to an incorrect IP address.
+The DNS Spoofing Demonstration project shows how DNS spoofing can redirect users from a legitimate website to unauthorized destinations. Through a simulated online banking scenario, the demonstration shows how manipulating DNS responses can redirect a user trying to access a trusted website to a fraudulent one. Users may not even realize that they have been redirected, since they typed a domain name they know and expect to be legitimate. If the DNS provides the wrong IP address, the browser connects to a completely different server. This opens the door to website impersonation, especially when the site they’re redirected to is designed to look like the real thing. This project examines the security implications of DNS redirection and discusses preventative steps that can help detect, or reduce the risks associated with these attacks. It also evaluates existing security measures that can help detect, prevent, or reduce the risks related to these attacks. This type of attack can enable website impersonation, unauthorized access, and potential exposure of sensitive information.
 
-\begin{figure}
-\includegraphics[width=\textwidth]{fig1.eps}
-\Description{In LaTeX you may insert your alternative texts into your manuscript using the \verb|\Description| command in a \verb|figure| environment}
-\caption{A figure caption is always placed below the illustration.
-Please note that short captions are centered, while long ones are
-justified by the macro package automatically.} \label{fig1}
-\end{figure}
-
-\begin{theorem}
-This is a sample theorem. The run-in heading is set in bold, while
-the following text appears in italics. Definitions, lemmas,
-propositions, and corollaries are styled the same way.
-\end{theorem}
-%
-% the environments 'definition', 'lemma', 'proposition', 'corollary',
-% 'remark', and 'example' are defined in the LLNCS documentclass as well.
-%
-\begin{proof}
-Proofs, examples, and remarks have the initial word in italics,
-while the following text appears in normal font.
-\end{proof}
-For citations of references, we prefer the use of square brackets
-and consecutive numbers. Citations using labels or the author/year
-convention are also acceptable. The following bibliography provides
-a sample reference list with entries for journal
-articles~\cite{ref_article1}, an LNCS chapter~\cite{ref_lncs1}, a
-book~\cite{ref_book1}, proceedings without editors~\cite{ref_proc1},
-and a homepage~\cite{ref_url1}. Multiple citations are grouped
-\cite{ref_article1,ref_lncs1,ref_book1},
-\cite{ref_article1,ref_book1,ref_proc1,ref_url1}.
-
-\begin{credits}
-\subsubsection{\ackname} A bold run-in heading in small font size at the end of the paper is
-used for general acknowledgments, for example: This study was funded
-by X (grant number Y).
-
-\subsubsection{\discintname}
-It is now necessary to declare any competing interests or to specifically
-state that the authors have no competing interests. Please place the
-statement with a bold run-in heading in small font size beneath the
-(optional) acknowledgments\footnote{If EquinOCS, our proceedings submission
-system, is used, then the disclaimer can be provided directly in the system.},
-for example: The authors have no competing interests to declare that are
-relevant to the content of this article. Or: Author A has received research
-grants from Company W. Author B has received a speaker honorarium from
-Company X and owns stock in Company Y. Author C is a member of committee Z.
-\end{credits}
-%
-% ---- Bibliography ----
-%
-% BibTeX users should specify bibliography style 'splncs04'.
-% References will then be sorted and formatted in the correct style.
-%
-% \bibliographystyle{splncs04}
-% \bibliography{mybibliography}
-%
-\begin{thebibliography}{8}
-\bibitem{ref_article1}
-Author, F.: Article title. Journal \textbf{2}(5), 99--110 (2016)
-
-\bibitem{ref_lncs1}
-Author, F., Author, S.: Title of a proceedings paper. In: Editor,
-F., Editor, S. (eds.) CONFERENCE 2016, LNCS, vol. 9999, pp. 1--13.
-Springer, Heidelberg (2016). \doi{10.10007/1234567890}
-
-\bibitem{ref_book1}
-Author, F., Author, S., Author, T.: Book title. 2nd edn. Publisher,
-Location (1999)
-
-\bibitem{ref_proc1}
-Author, A.-B.: Contribution title. In: 9th International Proceedings
-on Proceedings, pp. 1--2. Publisher, Location (2010)
-
-\bibitem{ref_url1}
-LNCS Homepage, \url{http://www.springer.com/lncs}, last accessed 2023/10/25
-\end{thebibliography}
 \end{document}
+
+
