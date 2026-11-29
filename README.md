@@ -21,7 +21,7 @@ The research focuses on understanding how attackers manipulate Domain Name Syste
 
 - Cindy H Lara
 - Sidra Samiullah
-- Dewayne Blyth
+- Dwayne Blyther
 - Natalie Diaz
 
 ### Project Materials
