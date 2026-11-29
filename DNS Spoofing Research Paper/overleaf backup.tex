@@ -1,0 +1,167 @@
+\documentclass{article}
+
+\usepackage[margin=1in]{geometry}
+
+\usepackage{graphicx}
+\usepackage{float}
+
+\title{\textbf{DNS Spoofing Attacks: Detection, Prevention, and Mitigation in a Virtualized Network}}
+
+
+\begin{document}
+
+% Paper title
+\begin{center}
+{\LARGE\bfseries DNS Spoofing Attacks: Detection, Prevention, and Mitigation in a Virtualized Network\par}
+\end{center}
+
+\vspace{1.5em}
+
+% Authors: two across, two underneath
+\begin{center}
+\begin{tabular}{c@{\hspace{1.5cm}}c}
+
+\shortstack[c]{
+\textbf{Cindy H Lara}\\
+Cybersecurity AAS\\
+LaGuardia Community College\\
+Queens, NY, USA\\
+\texttt{cindy.lara-hernandez92@login.cuny.edu}
+}
+&
+\shortstack[c]{
+\textbf{Dwayne Blyther}\\
+Cybersecurity AAS\\
+LaGuardia Community College\\
+Queens, NY, USA\\
+\texttt{dwayne.blyther34@login.cuny.edu}
+}
+\\[2em]
+
+\shortstack[c]{
+\textbf{Sidra Samiullah}\\
+Cybersecurity AAS\\
+LaGuardia Community College\\
+Queens, NY, USA\\
+\texttt{sidra.samiullah78@login.cuny.edu}
+}
+&
+\shortstack[c]{
+\textbf{Natalie Diaz}\\
+Cybersecurity AAS\\
+LaGuardia Community College\\
+Queens, NY, USA\\
+\texttt{natalie.diaz95@login.cuny.edu}
+}
+
+\end{tabular}
+\end{center}
+\vspace{1em}
+\vspace{2em}
+
+\section{Abstract}
+
+The Domain Name System (DNS) functions as the internet’s directory, translating human-readable domain names into IP addresses that computers use to locate one another. To ensure reliable and secure communication across the internet, DNS must be properly protected. If DNS is vulnerable to attacks, attackers can compromise secure communication across the internet by exploiting how users connect to online services and websites. This may lead to security threats such as DNS spoofing, which can redirect users to fake websites and risk their personal information. This project presents a controlled DNS spoofing demonstration using a simulated online banking scenario to illustrate how manipulated DNS responses can redirect a user from a legitimate website to a simulated fraudulent destination. It examines DNS resolution under normal and spoofed conditions in a lab environment using Kali Linux and VMS. It looks at the security implications of DNS spoofing, as well as various mitigation techniques that are available to help in the detection, prevention or decreasing of the risks of DNS spoofing. This project demonstrates the importance of DNS integrity and the need for strong safety mechanisms to protect users from being redirected to a fraudulent site. 
+
+ 
+
+\section{Introduction}
+
+
+When a user enters a domain such as google.com into a browser, DNS resolves that name to its matching IP address, enabling the browser to connect to the appropriate server. DNS plays an important role in connecting users to online services such as websites, email, and cloud applications; manipulating DNS queries or responses can create serious threats for individuals and organizations. DNS spoofing is an attack that provides false DNS information, redirecting users trying to access legitimate websites to unauthorized or potentially malicious destinations. A related method, known as DNS cache poisoning, involves introducing false address mappings into a DNS resolver’s cache, causing future requests for a legitimate domain to resolve to an incorrect IP address.
+
+ 
+The DNS Spoofing Demonstration project shows how DNS spoofing can redirect users from a legitimate website to unauthorized destinations. Through a simulated online banking scenario, the demonstration shows how manipulating DNS responses can redirect a user trying to access a trusted website to a fraudulent one. Users may not even realize that they have been redirected, since they typed a domain name they know and expect to be legitimate. If the DNS provides the wrong IP address, the browser connects to a completely different server. This opens the door to website impersonation, especially when the site they’re redirected to is designed to look like the real thing. This project examines the security implications of DNS redirection and discusses preventative steps that can help detect, or reduce the risks associated with these attacks. It also evaluates existing security measures that can help detect, prevent, or reduce the risks related to these attacks. This type of attack can enable website impersonation, unauthorized access, and potential exposure of sensitive information.
+
+
+Our project uses a simulated online banking scenario to demonstrate how changing DNS responses can direct a user to a different website. The demonstration takes place in a controlled virtual network and uses a simulated banking website to show how a user may be directed to a different destination. It shows how DNS spoofing can affect the destination a user reaches when accessing a website.Protecting the integrity of DNS responses is important because users rely on domain names to access the correct websites and online services. If DNS returns an incorrect IP address, a browser may connect to an unintended server, increasing the risk of website impersonation. This can be concerning for online banking and other sensitive services, where a redirected website may closely resemble a legitimate one. Users may not realize they have reached a different destination, which stresses the importance of protecting DNS resolution. Ensuring domain names resolve to their intended destinations helps maintain user confidence and supports secure communication between clients and online services.
+
+
+Previous research has explored various techniques for redirecting DNS traffic within local area networks. Janbeglou, Zamani, and Ibrahim (2010) present a method in which an attacker diverts network traffic to a malicious DNS server, causing clients to receive incorrect IP addresses for requested domain names \cite{janbeglou2010redirecting}. The study details ARP spoofing and network address duplication as key elements in the redirection process. This research relates to our project because both examine how DNS redirection can cause a client to reach an unintended destination. However, our demonstration uses a controlled virtual network in which the client is explicitly configured to use a specified DNS server, rather than using the redirection techniques outlined in their research.
+
+Recent research has examined ways to detect and respond to DNS cache poisoning. Yu et al. (2025) proposed DNS-Sensor, a system that continuously checks DNS cache records against authoritative DNS information to find inconsistencies indicating cache poisoning \cite{yu2025dnssensor}. When the system detects a mismatch, it triggers an alert and switches to a recovery resolution system to maintain DNS service. The authors tested DNS-Sensor through experiments and found it could detect cache poisoning. They also reported that a local authoritative mirror improved the system's efficiency. Their research offers a different approach to DNS security by checking the accuracy of cached records rather than relying only on the DNS response a client receives.
+
+\section{Problem Background}
+
+Although the web offers immense benefits, it also introduces significant risks. Cybersecurity experts actively work to prevent and defend against the growing frequency of cyberattacks. Whether an incident involves a minor breach such as a stolen password or a major threat such as DNS spoofing, all attacks can cause serious harm. Consequently, ensuring the safety and security of web users remains an increasingly vital responsibility.
+
+The Domain Name System (DNS) plays a critical role in internet communication, making the reliability and security of its responses essential to protect users. Because DNS helps direct internet traffic to its intended destinations, attackers who manipulate its responses can expose users to significant security risks \cite{nazariyan2025dns}. A prime example is DNS spoofing, a technique in which attackers impersonate legitimate DNS name servers by forging responses to DNS queries \cite{albluwi2025dns,tunggal2025dns}.
+
+Unknowingly being redirected to a fraudulent website can have severe consequences, as it may lead users to disclose sensitive information, including usernames, passwords, banking information, or Social Security numbers (SSNs). What makes DNS spoofing a growing concern is its ability to undermine the reliability of DNS responses and raise questions about the effectiveness of security measures used to protect the internet \cite{albluwi2025dns}.
+
+\section{Related Work}
+
+Previous research has examined DNS cache poisoning from different perspectives, including vulnerabilities within individual operating systems and security mechanisms designed to detect and prevent DNS poisoning attacks.
+
+Alharbi et al. \cite{alharbi2022dns} focused on how DNS cache poisoning can affect individual computers. One of the main points discussed in their research is that protecting DNS resolvers does not always mean that the user's device is fully protected. The researchers tested Windows, macOS, and Ubuntu Linux to understand how vulnerable these operating systems are to DNS cache poisoning. They also investigated whether computers behind NAT routers were vulnerable and evaluated client-side security measures.
+
+Their results showed that incorrect DNS records could be introduced in a short period of time. The researchers also proposed client-side mitigation techniques to address these vulnerabilities. However, their research primarily focuses on DNS caches within individual operating systems rather than demonstrating DNS redirection through a simulated banking scenario.
+
+Afek et al. \cite{afek2025pops} examined different approaches to detecting and preventing DNS cache poisoning attacks. One of the main problems discussed in their research is that existing security tools may not detect certain types of DNS poisoning attacks. The researchers developed a system called POPS, which consists of two main components: detection and mitigation. They evaluated the system using simulated attacks and legitimate network traffic and compared its performance with Snort and Suricata.
+
+Their results showed that POPS could detect certain attacks that other security tools missed. However, their system specifically focuses on statistical DNS cache poisoning attacks against DNS resolvers and does not address every possible type of DNS spoofing attack.
+
+Both research articles are relevant to our project because they examine the security risks associated with manipulating DNS information. While Alharbi et al. focus on vulnerabilities within individual operating systems, Afek et al. focus on developing a system to detect and mitigate DNS cache poisoning attacks.
+
+Our project uses three virtual machines: one Kali Linux machine and two Windows 10 machines. One Windows machine serves as the DNS controller, while the other serves as the client. The experiment takes place within an isolated virtual network using a simulated online banking scenario. Table~\ref{tab:relatedwork} summarizes the differences between the existing research and our project.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of existing DNS poisoning research and our project.}
+\label{tab:relatedwork}
+\begin{tabular}{|p{0.18\linewidth}|p{0.22\linewidth}|p{0.22\linewidth}|p{0.24\linewidth}|}
+\hline
+\textbf{Category} & \textbf{Alharbi et al.} & \textbf{Afek et al.} & \textbf{Our Project} \\
+\hline
+Research Focus & Client-side DNS poisoning & DNS poisoning detection and mitigation & DNS spoofing and redirection \\
+\hline
+Environment & Windows, macOS, and Ubuntu & DNS resolvers & Kali Linux and Windows VMs \\
+\hline
+Approach & Vulnerability testing & POPS security system & Controlled virtual experiment \\
+\hline
+Limitations & Operating system DNS caches & Specific poisoning attacks & Isolated virtual environment \\
+\hline
+\end{tabular}
+\end{table}
+
+Although existing research provides valuable information about DNS vulnerabilities and detection mechanisms, the selected studies do not specifically examine DNS redirection through the simulated banking scenario used in our virtual laboratory environment.
+
+Our project aims to demonstrate how manipulating DNS responses can redirect users to an unintended destination. By comparing normal and manipulated DNS resolution, our project aims to demonstrate the importance of DNS integrity and examine potential detection, prevention, and mitigation techniques.
+
+\section{Methodology} 
+
+
+DNS poisoning essentially tricks the target's DNS records into thinking that the attacker is the owner of a domain name. Instead of your DNS server thinking 8.8.8.8 is google, An attacker wants your DNS server to think 192.168.72.150 is google. Then the attacker runs a webpage on that ip address that is identical to google there for tricking you into connecting to their machine where eventually all data can be snooped or sniffed. When a user types in a website into a browser “https://google.com” , the browser issues a DNS query to find out the IP address of the website entered. The attacker's goal is to catch your computer just in that time frame and send it a fake answer. Should your DNS server already have the answer in its cache table, the DNS query will never be sent as the browser remembers the webpage. In traditional DNS poisoning, an attacker would send forged DNS queries to a target in hopes that the DNS record Time To Live (TTL) for the imposed webpage has reached 0 and also that the DNS cache does not have it already saved in its table. In simpler terms the attacker has to hope that the target machine has not visited the webpage (or any associated services) in a decent amount of time, despite the importance of that webpage to the target. Should the attacker be after important data like banking info or passwords, the likelihood that the target's DNS record for their banking webpage or lets say instagram is at 0 are extremely low based on the average person. 
+\vspace{0.5cm}
+
+	This lab will focus on an updated version of traditional DNS poisoning and requires basic understanding of DNS functionalities. With what we now observe DNS spoofing in this manner will prove to be highly unsuccessful and sounds like it is not high of a threat level but attackers have adapted and now can easily bypass the trouble of waiting for the TTL cache. It's referred to as “DNS Cache Spoofing”. When a DNS server receives a query, if the hostname is not within the saved domain table it will ask other DNS servers to get the hostname resolved. The theory behind this attack is that domain names can widely vary. Like docs.google.com. , photos.google.com , video.google.com Etc. If an attacker was to save a DNS query like discounts.google.com in there own DNS server , Another DNS server may ask for help resolving that domain name. This makes the attackers goal in this spesific attack vector utilize the fact that a DNS server can not know a fake webpage. Should a attacker save a forged hostname like discounts.google.com in there DNS server. Then from another machine probe a targets DNS server for the resolution of discounts.google.com. Triggering the target DNS server to Then request help resolving that hostname and getting the spammed/probed responce the attacker is sending which is a forged DNS query. The attacker then lies and tells the DNS server its an ip destination for a domain name it truly is not. and once the target's DNS server sends the query the attacker sends back a forged  DNS query that acknowledges “ACK”  and that the domain is now saved.
+\vspace{0.6cm}
+
+
+\section{Implementation}
+
+The goal of this lab is to actually intercept live dns queries and manipulate them to redirect a user to our desired IP/webpage. To begin we will first need to understand the topology or layout of our testing environment. This Lab will utilize 3 different virtual machines. The first being (x1) Kali Linux VM (The Attacker), and (x2) Windows 10 VMs. One Windows 10 VM will serve as the DNS Controller by using a python script that utilizes Flask to enable this Windows VM to be the DNS server for the other, This VM will be called (Flask). Our second Windows VM will be the initial target (The Victim). The case of the target utilizing another machine for DNS services is essential to this Lab and later will be explained. To keep this lab compleatly local and interfere with any other network process we configured a Unifi gateway to have a VLAN that is not trunked and isolated from the base network. We will identify this VLAN by “ Virtual Haven 3 or VLAN 72”. Below you will see a diagram of the topology with the IP address of each machine.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{topology(2).png}
+    \caption{DNS Spoofing Lab Network Topology}
+    \label{fig:topology}
+\end{figure}
+
+
+
+
+\bibliographystyle{splncs04}
+\bibliography{refs}
+
+\end{document}
+
+
+\end{document}
+
+
+
+
+
+
