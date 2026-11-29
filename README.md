@@ -20,7 +20,7 @@ The research focuses on understanding how attackers manipulate Domain Name Syste
 ### Team Members
 
 - Cindy H Lara
-- Second Author
+- Sidra Samiullah
 - Third Author
 - Natalie Diaz
 
