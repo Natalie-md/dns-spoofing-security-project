@@ -1,0 +1,107 @@
+\section{Related Work}
+
+\subsection{Client-Side DNS Cache Poisoning}
+
+Alharbi et al. \cite{alharbi2022dns} focused on how DNS
+cache poisoning can affect individual computers. One of
+the main points discussed in the article is that protecting
+DNS resolvers does not always mean that the user's device
+is fully protected. The researchers tested Windows, macOS,
+and Ubuntu Linux to understand how vulnerable these
+operating systems are to DNS poisoning. They also
+investigated whether the computers behind the NAT routers were
+vulnerable and evaluated client-side security measures.
+
+Their results showed that incorrect DNS records could
+be introduced in a short period of time. The
+researchers also proposed client-side mitigation
+techniques to address these vulnerabilities.
+
+This article is relevant to our project because it
+focuses on a similar security problem that we are trying
+to demonstrate. In our project, we are using Kali Linux,
+a Windows virtual machine, and a website hosted locally
+through Flask. The main purpose of our experiment is to
+understand how manipulating DNS information can cause
+a user to visit a different website without realizing it.
+
+The difference between their research and our project
+is that they tested multiple operating systems, while
+we are focusing specifically on a Windows virtual
+machine. Their research helps us understand the
+vulnerabilities behind DNS poisoning and the importance
+of implementing security measures to prevent these
+types of attacks.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{dns_resolution.png}
+    \caption{Conceptual comparison between normal DNS
+    resolution and manipulated DNS resolution in our
+    virtual laboratory environment.}
+    \label{fig:dns_resolution}
+\end{figure}
+
+\subsection{Detection and Prevention of DNS Cache Poisoning}
+
+In their research, Afek et al. \cite{afek2025pops}
+focused on different ways to detect and prevent DNS
+cache poisoning attacks. One of the main problems
+discussed in the article is that existing security
+tools may not be able to detect certain types of
+DNS poisoning.
+
+The researchers developed a system called POPS,
+which consists of two main components: detection
+and mitigation. They evaluated the system using
+simulated attacks and legitimate network traffic
+and compared its performance with Snort and Suricata.
+
+Their results showed that POPS could detect attacks
+that other tools missed while taking less time to
+process network traffic. However, there were still
+some limitations to their system. It focuses
+specifically on statistical DNS poisoning attacks
+against resolvers and does not cover every type
+of DNS spoofing attack.
+
+This article is relevant to our project because
+it gives us a better understanding of how DNS
+poisoning attacks can be prevented. In our project,
+we are trying to demonstrate how manipulating DNS
+information can redirect a Windows user to a
+website hosted locally through Flask.
+
+The difference between their research and our
+project is that the researchers focus on developing
+a prevention system, while we focus on demonstrating
+the security risks of DNS spoofing. Their research
+helps us understand why existing security tools
+alone may not always be enough to prevent these
+types of attacks.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{pops_detection.png}
+    \caption{Conceptual illustration of DNS cache
+    poisoning and the detection and mitigation
+    approach discussed in the POPS research
+    \cite{afek2025pops}.}
+    \label{fig:pops_detection}
+\end{figure}
+
+\subsection{Comparison with Our Project}
+
+Both research articles help us understand DNS cache
+poisoning from different perspectives. The first
+article focuses on vulnerabilities within individual
+operating systems, while the second article focuses
+on detecting and preventing DNS cache poisoning
+attacks.
+
+Our project focuses on demonstrating how DNS
+manipulation can redirect a user to a locally
+hosted website in a controlled virtual environment.
+Both studies provide background information that
+helps us understand the security risks behind our
+experiment and possible ways to prevent these attacks.
