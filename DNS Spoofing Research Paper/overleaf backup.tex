@@ -135,7 +135,9 @@ DNS response spoofing and DNS cache poisoning are related but different techniqu
     \label{fig:dns-topology}
 \end{figure}
 
-A Python script runs on the Flask VM to provide DNS services for the Victim VM. It uses the dnslib library (specifically the DNSServer bit) to do DNS. There are other ways of achieving this bit of the lab, but this particular method makes it far easier to see what the DNS queries are and how they're being redirected. The separation of DNS resolution from the victim machine allows you to see exactly what's happening with the DNS queries. Here's a screenshot of the Python code that runs the DNS service on the Flask VM
+An on-path attack was conducted by placing Kali Linux between the Victim VM and other systems involved in the communication. The arpspoof tool from the dsniff suite was used to perform ARP spoofing (ARP cache poisoning). Four arpspoof processes targeted two communication pairs: the Victim VM and the gateway, and the Victim VM and the Flask server. This setup enabled Kali to monitor the victim's DNS queries and subsequent HTTP traffic. After establishing itself on the communication path, Kali ran a Scapy script, \texttt{dns\_spoof.py}, to forge DNS responses for bank.lab.test.
+
+The Flask virtual machine (VM) hosted the simulated banking website used in the lab exercise. It served as the web server for the demonstration, while Kali Linux handled the DNS spoofing activity.
 
 \begin{figure}[H]
     \centering
@@ -241,9 +243,29 @@ The goal of this lab is to attempt to intercept live DNS queries and manipulate 
 To address the security risks observed in our virtual laboratory environment, we propose using static ARP entries as a defense against ARP-based DNS spoofing. ARP is responsible for mapping IP addresses to MAC addresses within a local network \cite{microsoftarp}.
 Manipulation of these mappings can allow an attacker to intercept communication between devices.
 
-In our existing laboratory environment, static ARP entries would be configured on the Windows virtual machines to protect communication between the Victim VM and the Flask VM within Virtual Haven 1 (VLAN 70). This approach does not require additional virtual machines or changes to the existing network topology.
+In our existing laboratory environment, static ARP entries where configured on the  Victim Windows virtual machine to protect communication between the Victim VM and the Flask VM within Virtual Haven 1 (VLAN 70). This approach does not require additional virtual machines or changes to the existing network topology.
+Below you will see the ARP table of the Victim VM before any poisoning or defense implementation.
+\begin{figure}[H]
+    \centering     \includegraphics[width=0.95\textwidth]{victim vm arp table.png}
+    \caption{Note The MAC Addresses of each Virtual Device and There type. All are set to dynamic}
+    \label{ARP Table of Victim VM}
+\end{figure}
 
-The effectiveness of this defense will be evaluated by comparing the ARP entries and DNS resolution of bank.lab.test before and after applying the protection. Wire shark will also be used to examine network traffic and document the observed results.
+Static ARP entries are proposed as a possible defense against on-path attacks. The idea behind this defense is that once the Victim VM has a static entry for the Flask VM's IP-to-MAC mapping in its ARP table, it no longer needs to send out an ARP request to resolve that address. When Kali sends its forged ARP replies claiming to be the Flask VM, the Victim VM ignores them, since an unsolicited reply cannot overwrite a static entry. One important caveat is that this defense is host-specific — it only protects the Victim VM itself. Kali could still carry out the same ARP spoofing attack against any other device on the network that doesn't have static entries configured, and could intercept traffic intended for those devices. Below we can see a photo of the Victims ARP table after making the IP Addresses static to there original devices.
+\begin{figure}[H]
+    \centering     \includegraphics[width=0.95\textwidth]{victim vm arp table after static change.png}
+    \caption{We now see under type in the ARP table the IP Address are set statically to there MAC addresses}
+    \label{Defence Implementation}
+\end{figure}
+
+
+Static ARP entries are proposed as a possible defense against on-path attacks. The effectiveness of this defense can now be tested by running the attack against the Victim VM one more time while again watching for the result on Wireshark. Wireshark allows us to examine network traffic and document the observed results. In the Screenshot below you will notice in underlined in red shows Two packets picked up by Wireshark. This is Wiresharks built in heuristic flagging that its seen the same IP claimed by two different devices or MAC Addresses. Beyond protecting only the host it's configured on, static ARP entries do not scale well as a network-wide defense. Every device on a network would need a manually maintained static entry for every other device it communicates with, and each entry must be updated by hand whenever a NIC is replaced, a device is reimaged, or hardware changes — in a real network with dozens or hundreds of hosts, this becomes impractical to maintain and is prone to human error. For this reason, static ARP entries are typically only used in small, high-value scenarios (critical servers, this kind of lab demonstration) rather than as an organization-wide solution.
+\begin{figure}[H]
+    \centering     \includegraphics[width=0.95\textwidth]{Wireshark noted dupe ips reported.png}
+    \caption{Note The IP Addresses both claim to be the same MAC Address (bc:23:11:59:b7:df)}
+    \label{Wireshark Analysis After Defence Implementation}
+\end{figure}
+
 
 Although static ARP entries can help prevent ARP-based interception, they do not protect against every type of DNS spoofing or DNS cache poisoning. This approach also requires manual configuration, which may make it difficult to maintain in larger network environments.
 
@@ -254,7 +276,7 @@ The Wireshark capture shows communication between the Victim VM (192.168.70.133)
 \begin{figure}[H]
     \centering
      \includegraphics[width=0.90\textwidth]{view of pcap file exposeing password.png}
-    \caption{Wireshark capture showing an HTTP POST request from the Victim VM to the Kali-hosted Flask application.}
+    \caption{Wireshark capture showing HTTP POST requests from the Victim VM to the Flask application hosted at 192.168.70.100.}
     \label{fig:pcap-capture}
 \end{figure}
 
@@ -283,7 +305,5 @@ The lab used a virtual network with Kali Linux and Windows 10 to demonstrate how
 
 
 \end{document}
-
-
 
 
